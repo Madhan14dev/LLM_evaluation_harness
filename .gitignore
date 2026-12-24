@@ -5,3 +5,8 @@ artifacts/
 
 # Private planning notes
 Shared LLM Evaluation Harness portfolio plan.md
+01-engineering-standards.md
+00-README.md
+
+# Unsplit drafts contain future held-out cases: never commit them
+datasets/**/draft/

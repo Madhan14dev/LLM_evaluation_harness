@@ -1,6 +1,6 @@
 """The interface each application implements to be run by the harness."""
 
-from typing import Any, Protocol
+from typing import Any, Protocol, runtime_checkable
 
 from pydantic import Field
 
@@ -28,3 +28,10 @@ class Adapter(Protocol):
     app_version: str
 
     def invoke(self, case: Case) -> Invocation: ...
+
+
+@runtime_checkable
+class EvidenceSource(Protocol):
+    """Optional: an adapter that can list its evidence IDs lets dataset checks catch broken references."""
+
+    def evidence_ids(self) -> frozenset[str]: ...

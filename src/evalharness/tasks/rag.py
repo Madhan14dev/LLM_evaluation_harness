@@ -3,6 +3,7 @@
 from pydantic import model_validator
 
 from evalharness.contracts._base import Contract
+from evalharness.tasks.base import TaskSpec
 
 TASK_TYPE = "rag"
 
@@ -30,3 +31,12 @@ class RagOutput(Contract):
     citations: tuple[str, ...]
     retrieved_ids: tuple[str, ...]
     refused: bool
+
+
+def _passage_ids(reference: Contract) -> tuple[str, ...]:
+    if not isinstance(reference, RagReference):
+        raise TypeError(f"Expected RagReference, got {type(reference).__name__}")
+    return reference.passage_ids
+
+
+SPEC = TaskSpec(input_model=RagInput, reference_model=RagReference, evidence_ids=_passage_ids)

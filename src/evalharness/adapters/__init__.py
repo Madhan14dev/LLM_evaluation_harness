@@ -2,7 +2,7 @@
 
 from collections.abc import Callable
 
-from evalharness.adapters.base import Adapter, Invocation
+from evalharness.adapters.base import Adapter, EvidenceSource, Invocation
 from evalharness.adapters.knowledge_intelligence import KnowledgeIntelligenceAdapter
 
 _FACTORIES: dict[str, Callable[[], Adapter]] = {
@@ -18,4 +18,4 @@ def get_adapter(application: str) -> Adapter:
         raise KeyError(f"No adapter for application '{application}'. Known: {known}") from None
 
 
-__all__ = ["Adapter", "Invocation", "get_adapter"]
+__all__ = ["Adapter", "EvidenceSource", "Invocation", "get_adapter"]

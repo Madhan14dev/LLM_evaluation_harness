@@ -1,4 +1,4 @@
-"""Loads cases, runs them through an adapter, and scores every run."""
+"""Runs cases through an adapter and scores every run."""
 
 import json
 import time
@@ -20,23 +20,6 @@ class RunResult:
     @property
     def dataset_version(self) -> str:
         return self.cases[0].dataset_version
-
-
-def load_cases(path: Path) -> tuple[Case, ...]:
-    """Read a JSON Lines dataset. One dataset file must hold one dataset version and unique IDs."""
-    with path.open(encoding="utf-8") as handle:
-        cases = tuple(Case.model_validate_json(line) for line in handle if line.strip())
-
-    if not cases:
-        raise ValueError(f"{path} contains no cases")
-    ids = [case.case_id for case in cases]
-    duplicates = sorted({case_id for case_id in ids if ids.count(case_id) > 1})
-    if duplicates:
-        raise ValueError(f"{path} has duplicate case IDs: {duplicates}")
-    versions = {case.dataset_version for case in cases}
-    if len(versions) > 1:
-        raise ValueError(f"{path} mixes dataset versions: {sorted(versions)}")
-    return cases
 
 
 def run_cases(

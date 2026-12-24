@@ -1,6 +1,7 @@
 """Adapter for the Knowledge Intelligence (RAG) application."""
 
 import ki_app
+from ki_app.corpus import load_passages
 
 from evalharness.adapters.base import Invocation
 from evalharness.contracts import Case, TraceStep
@@ -14,6 +15,9 @@ class KnowledgeIntelligenceAdapter:
 
     def __init__(self, app: ki_app.KnowledgeApp | None = None) -> None:
         self._app = app or ki_app.KnowledgeApp.from_defaults()
+
+    def evidence_ids(self) -> frozenset[str]:
+        return frozenset(passage.passage_id for passage in load_passages())
 
     def invoke(self, case: Case) -> Invocation:
         question = rag.RagInput.model_validate(case.input).question
