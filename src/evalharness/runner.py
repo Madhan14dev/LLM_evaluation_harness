@@ -78,6 +78,6 @@ def write_artifacts(result: RunResult, out_dir: Path) -> None:
 
 
 def _write_jsonl(path: Path, records: list[dict]) -> None:
-    with path.open("w", encoding="utf-8") as handle:
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
         for record in records:
             handle.write(json.dumps(record, sort_keys=True) + "\n")

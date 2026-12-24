@@ -42,9 +42,9 @@ def _gate(policy: GatePolicy, level: GateLevel, out_dir: Path) -> int:
 
     target = out_dir / f"{policy.application}-{level}"
     write_artifacts(result, target)
-    (target / "decision.json").write_text(decision.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    (target / "decision.json").write_text(decision.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
     report = render_gate_report(decision, result)
-    (target / "report.md").write_text(report, encoding="utf-8")
+    (target / "report.md").write_text(report, encoding="utf-8", newline="\n")
 
     print(report)
     return EXIT_BLOCKED if decision.outcome == "block" else EXIT_OK
