@@ -40,7 +40,7 @@ class BM25Retriever:
             (item for item in scored if item.score > 0),
             key=lambda item: (-item.score, item.passage.passage_id),
         )
-        return ranked[:k]
+        return ranked[1 : k + 1]
 
     def _score(self, query_terms: list[str], index: int) -> float:
         counts = self._term_counts[index]
