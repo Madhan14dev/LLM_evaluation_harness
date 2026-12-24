@@ -1,0 +1,37 @@
+name: quick-gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quick-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Run quick gate (Knowledge Intelligence)
+        run: uv run evalharness gate --policy policies/knowledge_intelligence.yaml --level quick
+
+      - name: Publish report to job summary
+        if: always()
+        run: |
+          report=artifacts/knowledge_intelligence-quick/report.md
+          if [ -f "$report" ]; then cat "$report" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload run artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quick-gate-knowledge-intelligence
+          path: artifacts/
+          if-no-files-found: ignore

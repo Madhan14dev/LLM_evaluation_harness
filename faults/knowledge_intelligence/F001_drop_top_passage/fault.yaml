@@ -1,0 +1,13 @@
+id: F001
+application: knowledge_intelligence
+title: Drop the top retrieved passage
+type: retrieval
+kind: fault            # "fault" should be blocked; "control" (harmless change) should pass
+patch: fault.patch
+description: >
+  The retriever skips its best match and returns ranks 2 to k+1 instead of 1 to k.
+  This imitates an off-by-one slicing bug in retrieval code.
+expected:
+  gate_level: quick
+  outcome: block
+  metrics: [retrieval_hit_at_k, refusal_correct, citation_correct]

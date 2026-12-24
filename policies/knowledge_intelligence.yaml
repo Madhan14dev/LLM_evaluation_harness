@@ -1,0 +1,35 @@
+# Gate rules for the Knowledge Intelligence (RAG) application.
+#
+# The quick gate is fully deterministic: the same code gives the same scores,
+# so any fall below the baseline is a real change, not noise. That is why
+# max_drop_from_baseline is 0 here. Later levels with live models will need
+# statistical allowances (see stats/, from V0.3).
+#
+# Thresholds are initial values. They are to be confirmed against the first
+# recorded baseline before the gate is relied on.
+application: knowledge_intelligence
+dataset: datasets/knowledge_intelligence/v0.1/cases.jsonl
+
+levels:
+  quick:
+    baseline: baselines/knowledge_intelligence/quick.json
+    rules:
+      - metric: retrieval_hit_at_k
+        threshold: 0.9
+        max_drop_from_baseline: 0.0
+        min_cases: 16
+        action: block
+      - metric: refusal_correct
+        threshold: 0.9
+        max_drop_from_baseline: 0.0
+        min_cases: 20
+        action: block
+      - metric: citation_valid
+        threshold: 1.0
+        min_cases: 10
+        action: block
+      - metric: citation_correct
+        threshold: 0.9
+        max_drop_from_baseline: 0.0
+        min_cases: 10
+        action: block

@@ -1,0 +1,10 @@
+--- a/apps/knowledge_intelligence/ki_app/retriever.py
++++ b/apps/knowledge_intelligence/ki_app/retriever.py
+@@ -40,5 +40,5 @@
+             (item for item in scored if item.score > 0),
+             key=lambda item: (-item.score, item.passage.passage_id),
+         )
+-        return ranked[:k]
++        return ranked[1 : k + 1]
+
+     def _score(self, query_terms: list[str], index: int) -> float:

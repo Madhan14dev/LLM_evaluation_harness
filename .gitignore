@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+artifacts/
+
+# Private planning notes
+Shared LLM Evaluation Harness portfolio plan.md
